@@ -1,0 +1,13 @@
+{
+  "name": "pcb-factory-webhook-ui",
+  "version": "1.0.0",
+  "description": "Tiny form + proxy to trigger the SuperPlane PCB-factory new-build webhook",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

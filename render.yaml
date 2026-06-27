@@ -1,0 +1,16 @@
+# Render Blueprint — one-click deploy of the webhook UI.
+# In Render: New → Blueprint → connect the repo that contains this folder.
+# If this folder is NOT the repo root, set rootDir accordingly (below assumes
+# the repo root IS webhook-ui/; change rootDir to "webhook-ui" if it's a subfolder).
+services:
+  - type: web
+    name: pcb-factory-webhook-ui
+    runtime: node
+    plan: free
+    # rootDir: webhook-ui        # uncomment if this lives in a subfolder of the repo
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: WEBHOOK_URL
+        sync: false             # set this in the Render dashboard (your webhook URL)
