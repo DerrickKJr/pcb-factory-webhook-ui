@@ -13,4 +13,9 @@ services:
     healthCheckPath: /healthz
     envVars:
       - key: WEBHOOK_URL
-        sync: false             # set this in the Render dashboard (your webhook URL)
+        sync: false             # set in the Render dashboard (your webhook URL)
+      - key: REPO
+        value: DerrickKJr/Schematics   # owner/repo holding the schematics (gallery source)
+      - key: GITHUB_TOKEN
+        sync: false             # recommended: a read-only token raises the gallery/poll
+                                # rate limit from 60/hr (unauthenticated) to 5000/hr
